@@ -48,6 +48,23 @@ dockerized-ml-api/
 
 ## 🛠️ Installation
 
+### Prerequisites
+
+- Python 3.9+ 
+- Git with Git LFS support (for large model files)
+- Docker (optional, for containerized deployment)
+
+**Important**: This project uses Git LFS for large model files. Make sure you have Git LFS installed:
+```bash
+# Install Git LFS (if not already installed)
+git lfs install
+
+# Clone with LFS files
+git clone <repository-url>
+cd dockerized-ml-api
+git lfs pull  # Download large model files
+```
+
 ### Local Development
 
 1. **Clone the repository**
@@ -193,6 +210,20 @@ Main dependencies:
 - `joblib==1.5.2` - Model serialization
 
 See `requirements.txt` for complete list.
+
+### 📁 Large Files
+
+This project uses **Git LFS** for large model files:
+- `models/my_lstm_deep_for_inference.pt` (664MB) - PyTorch LSTM model
+- All `*.pt` and `*.pth` files are automatically tracked with LFS
+
+If you're contributing large model files:
+```bash
+git lfs track "*.pt"
+git add .gitattributes
+git add your_large_model.pt
+git commit -m "Add large model file with LFS"
+```
 
 ## 🚀 Production Deployment
 

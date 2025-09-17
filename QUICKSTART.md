@@ -4,9 +4,10 @@
 
 ### Option 1: Docker (Recommended)
 ```bash
-# Clone and start with Docker Compose
+# Clone and ensure LFS files are downloaded
 git clone <your-repo-url>
 cd dockerized-ml-api
+git lfs pull  # Download large model files
 
 # Start all services
 docker-compose up --build
@@ -19,9 +20,10 @@ docker-compose up --build
 
 ### Option 2: Local Development
 ```bash
-# Clone repository
+# Clone repository and get LFS files
 git clone <your-repo-url>
 cd dockerized-ml-api
+git lfs pull  # Download large model files
 
 # Run setup script
 ./scripts/setup.sh
