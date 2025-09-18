@@ -113,14 +113,16 @@ async def generate_job_description_endpoint(request: JobDescriptionRequest):
     Generate a job description based on the job title using LSTM model.
     
     Returns a generated job description for the given job title.
+    Note: This endpoint requires the large LSTM model file to be available.
     """
     try:
         description = generate_job_description(request.job_title)
         
         if description is None:
             raise HTTPException(
-                status_code=500, 
-                detail="Job description generation failed - model not available"
+                status_code=503, 
+                detail="Job description generation not available - LSTM model file not found. "
+                       "Please check models/README.md for instructions on obtaining the model file."
             )
         
         return JobDescriptionResponse(description=description)

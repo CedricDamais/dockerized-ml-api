@@ -323,7 +323,7 @@ def generate_job_description(job_title: str, model_path: str = None) -> str:
     Returns
     -------
     str
-        Generated job description or error message.
+        Generated job description or None if model not available.
     """
     logging.info("Starting optimized description generation...")
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -336,6 +336,7 @@ def generate_job_description(job_title: str, model_path: str = None) -> str:
 
     if not os.path.exists(model_path):
         logging.error(f"Model checkpoint '{model_path}' not found.")
+        logging.error("Please check models/README.md for instructions on obtaining the large model file.")
         return None
 
     model_loader = ModelLoader()

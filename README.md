@@ -213,11 +213,19 @@ See `requirements.txt` for complete list.
 
 ### 📁 Large Files
 
-This project uses **Git LFS** for large model files:
-- `models/my_lstm_deep_for_inference.pt` (664MB) - PyTorch LSTM model
-- All `*.pt` and `*.pth` files are automatically tracked with LFS
+This project includes large model files that may not be available in the GitHub repository:
 
-If you're contributing large model files:
+**LSTM Model**: `models/my_lstm_deep_for_inference.pt` (664MB)
+- Required for job description generation
+- Due to GitHub file size limits, this file may need to be obtained separately
+- See `models/README.md` for instructions on obtaining the model file
+
+**Available without large models**:
+- House price prediction (uses smaller scikit-learn model)
+- API structure and codebase
+- Docker configuration and deployment setup
+
+If contributing large model files, use Git LFS:
 ```bash
 git lfs track "*.pt"
 git add .gitattributes
